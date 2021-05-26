@@ -77,8 +77,13 @@ contract TokenStaking {
         //doing drop for all addresses
         for (uint256 i = 0; i < stakers.length; i++) {
             address recipient = stakers[i];
-            uint256 apy = 1000;
-            uint256 balance = stakingBalance[recipient] / apy;
+        // setting daily apy 0.100 %
+            uint256 apy = 100;
+            uint256 percentage = 100000;
+        //calculating daily apy for user
+            uint256 balance = stakingBalance[recipient] * apy;
+            balance = balance / percentage;
+
             if (balance > 0) {
                 testToken.transfer(recipient, balance);
             }
